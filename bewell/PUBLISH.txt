@@ -1,0 +1,4 @@
+Equilibrium Be Well pre-release
+Publish only into /equilibrium-lab/bewell/. Do not replace the lab root.
+This package uses the real Be Well bridge through the Supabase Edge Function.
+Add ?mock=1 for the labeled staging mock. Service worker scope is this folder.

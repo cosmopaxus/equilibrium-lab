@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Equilibrium</title>
+    <meta name="description" content="A practice for becoming. Notice where you are, choose what matters, practice a direction, and see what changes." />
+    <meta name="theme-color" content="#15122E" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <!-- The first painting anyone sees (welcome and Home): start fetching it with the page. -->
+    <!-- Logo piece (Oct 23, 2026): Strong+ favicons (16 · 32 · 48 and SVG), Strong for bigger icons. -->
+    <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Equilibrium Lab" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <style id="expo-reset">
+      html, body { height: 100%; background: #0E0B1F; }
+      body { overflow: hidden; margin: 0; }
+      #root { display: flex; height: 100%; flex: 1; }
+      .boot { margin: auto; font: 16px/1.5 Georgia, "Iowan Old Style", serif; color: #A9A7B8; }
+      /* Logo piece (Oct 23, 2026): the splash, the still blueprint mark on night navy, until the app takes over
+         (src/ui/brand/Launch.tsx draws the launch animation in the same place and size). */
+      .splash { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: #15122E; }
+      .splash svg { width: min(50vw, 30vh, 200px); height: min(50vw, 30vh, 200px); overflow: visible; }
+      .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    </style>
+    <script>
+      // Paint the right page color before the app loads, so Night never flashes white.
+      (function () {
+        var c = 'night'; // Night is the default (Oct 15)
+        try { c = localStorage.getItem('companion.lab.theme') || 'night'; } catch (e) {}
+        // Chat 71 · one look for now (Cosmo, Dec 10, 2026): Day for the whole app, matching ONE_LOOK in src/theme/tokens.ts.
+        var dark = false && (c === 'night' || (c === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches));
+        var bg = dark ? '#0E0B1F' : '#F6EEDC'; // Astral (Pass A, Oct 31): the sky and the paper (src/theme/palettes.ts astralNight / astralDay)
+        document.documentElement.style.background = bg;
+        document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', dark ? 'night' : 'day');
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute('content', bg);
+        var st = document.createElement('style');
+        st.textContent = 'html, body { background: ' + bg + ' !important; } .boot { color: ' + (dark ? '#B9B1D2' : '#4F4D68') + ' !important; }';
+        document.head.appendChild(st);
+      })();
+    </script>
+  <meta name="theme-color" content="#15122E">
+<meta name="description" content="A practice for becoming. Notice where you are, choose what matters, practice a direction, and see what changes.">
+  <meta name="equilibrium-build" content="mxzns6cj">
+</head>
+  <body>
+    <noscript><p class="boot">Equilibrium needs JavaScript to run.</p></noscript>
+    <div id="root"><div class="splash" role="img" aria-label="Opening Equilibrium…"><svg viewBox="-6 -6 212 212" aria-hidden="true"><defs><clipPath id="bk"><circle cx="100" cy="100" r="99.5"/></clipPath></defs><g fill="none" stroke="#C8A25A" stroke-width=".6" stroke-dasharray="2 2" stroke-opacity=".55"><circle cx="100" cy="100" r="94"/><g clip-path="url(#bk)"><line x1="100" y1="0" x2="100" y2="200"/><line x1="0" y1="100" x2="200" y2="100"/></g></g><g transform="rotate(-30 100 100)"><g fill="none" stroke="#C8A25A" stroke-width=".6" stroke-dasharray="2 2" stroke-opacity=".55" clip-path="url(#bk)"><circle cx="106.87" cy="125.65" r="88.56"/><circle cx="93.13" cy="74.35" r="88.56"/></g><g fill="none" stroke="#C8A25A" stroke-width=".6" stroke-opacity=".8"><circle cx="100" cy="100" r="80"/><circle cx="78.75" cy="105.7" r="22"/><circle cx="121.25" cy="94.3" r="22"/></g><g fill="#C8A25A" fill-opacity=".2" stroke="#C8A25A" stroke-width=".9" stroke-linejoin="round"><path d="M20.30 106.97 A80 80 0 0 1 172.50 66.19 A88.56 88.56 0 0 0 20.30 106.97 Z"/><path transform="rotate(180 100 100)" d="M20.30 106.97 A80 80 0 0 1 172.50 66.19 A88.56 88.56 0 0 0 20.30 106.97 Z"/><path d="M57.50 111.39 A22 22 0 0 1 100 100 A24.29 24.29 0 0 0 57.50 111.39 Z"/><path transform="rotate(180 100 100)" d="M57.50 111.39 A22 22 0 0 1 100 100 A24.29 24.29 0 0 0 57.50 111.39 Z"/></g><line x1="3.41" y1="125.88" x2="196.59" y2="74.12" stroke="#C8A25A" stroke-width="1.3" stroke-linecap="round"/><circle cx="100" cy="100" r="4" fill="#C8A25A"/></g><g fill="#C8A25A"><circle cx="100" cy="6" r="4"/><circle cx="194" cy="100" r="4"/><circle cx="100" cy="194" r="4"/><circle cx="6" cy="100" r="4"/></g></svg><span class="sr">Opening Equilibrium…</span></div></div>
+    <script>
+      // Offline support: a small service worker keeps the app shell available after the first visit.
+      // When a newer version takes over while the app is open, tell the app so it can offer a refresh.
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        window.addEventListener('load', function () {
+          var hadController = !!navigator.serviceWorker.controller;
+          // Build 1 leftovers (Nov 8): offer the refresh only when the worker that took over is a different build from
+          // the one running here. A refresh that already loaded the new build (the Grok bot, Oct 31: the banner stayed
+          // after a hard refresh) no longer shows it.
+          var meta = document.querySelector('meta[name="equilibrium-build"]');
+          var running = meta ? meta.getAttribute('content') : '';
+          var flag = function () {
+            window.__companionUpdateReady = true;
+            window.dispatchEvent(new Event('companion-update-ready'));
+          };
+          navigator.serviceWorker.addEventListener('controllerchange', function () {
+            if (!hadController) { hadController = true; return; } // first install, not an update
+            var c = navigator.serviceWorker.controller;
+            if (!c || !running || typeof MessageChannel === 'undefined') return flag();
+            var answered = false;
+            var ch = new MessageChannel();
+            ch.port1.onmessage = function (e) {
+              answered = true;
+              if (!e.data || e.data.build !== running) flag();
+            };
+            c.postMessage({ type: 'equilibrium-build' }, [ch.port2]);
+            setTimeout(function () { if (!answered) flag(); }, 3000); // a worker that can't answer: offer it, as before
+          });
+          navigator.serviceWorker.register('./sw.js').then(function (reg) {
+            var check = function () { reg.update().catch(function () {}); };
+            setInterval(check, 30 * 60 * 1000);
+            document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') check(); });
+          }).catch(function () {});
+        });
+      }
+    </script>
+  <script src="./app/static/js/web/index-bc65ee5386795ef9d48d7c1c68d96a88.js" defer></script>
+</body>
+</html>

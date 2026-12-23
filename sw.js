@@ -14,7 +14,7 @@
 // older caches and never the live app's 'companion2-…' / 'companion-…' on the shared origin.
 const CACHE = 'companionlab-mxwxm4f6';
 const PRECACHE = ["./","./manifest.webmanifest","./icons/icon-192.png","./icons/icon-512.png","./icons/apple-touch-icon.png","./fonts/cinzel-700.woff2","./fonts/nunito-400.woff2","./fonts/nunito-600.woff2","./fonts/nunito-700.woff2","./fonts/jost-400.woff2","./favicon.ico","./icons/favicon.svg","./today/stone-ground.jpg","./app/static/js/web/index-50bf1e1bd63b6310bef93a2599c39c62.js","./art/familiars/familiar-air-sylph-head.jpg","./art/familiars/familiar-earth-gnome-head.jpg","./art/familiars/familiar-fire-salamander-head.jpg","./art/familiars/familiar-water-undine-head.jpg","./art/seals/seal-air.jpg","./art/seals/seal-earth.jpg","./art/seals/seal-fire.jpg","./art/seals/seal-water.jpg"];
-const OURS = (k) => k.startsWith('companionlab-');
+const OURS = (k) => k.startsWith('companionlab-') && !k.startsWith('bewelllab-');
 const ownCache = () => caches.open(CACHE);
 
 self.addEventListener('install', (event) => {
@@ -41,6 +41,10 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  // Be Well pre-release lives under /equilibrium-lab/bewell/. Leave those navigations
+  // to the network (and to that folder's own worker) so this worker never answers
+  // them with the lab root shell.
+  if (req.mode === 'navigate' && (url.pathname === '/equilibrium-lab/bewell' || url.pathname.startsWith('/equilibrium-lab/bewell/'))) return;
 
   if (req.mode === 'navigate') {
     event.respondWith(
